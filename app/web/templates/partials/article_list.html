@@ -1,0 +1,91 @@
+{% set bias_colors = {
+  "Left": "bg-blue-100 text-blue-700 border-blue-200",
+  "Lean Left": "bg-blue-50 text-blue-500 border-blue-100",
+  "Center": "bg-purple-50 text-purple-600 border-purple-100",
+  "Lean Right": "bg-red-50 text-red-500 border-red-100",
+  "Right": "bg-red-100 text-red-700 border-red-200",
+  "Unknown": "bg-stone-100 text-stone-400 border-stone-200"
+} %}
+
+{% if articles_with_analysis %}
+<div class="space-y-4">
+  {% for article, analysis, source in articles_with_analysis %}
+  {% set label = bias_label(analysis.bias_score if analysis else none) %}
+  {% set pill_class = bias_colors.get(label, bias_colors["Unknown"]) %}
+  <article class="bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col sm:flex-row gap-4">
+
+    {% if article.image_url %}
+    <a href="/article/{{ article.id }}" class="flex-shrink-0">
+      <img src="{{ article.image_url }}"
+           alt="{{ article.title }}"
+           class="w-full sm:w-28 h-24 object-cover rounded-lg bg-stone-100"
+           onerror="this.style.display='none'" />
+    </a>
+    {% endif %}
+
+    <div class="flex-1 min-w-0">
+      <!-- Title -->
+      <a href="/article/{{ article.id }}" class="block group">
+        <h2 class="font-serif text-base font-bold text-ink group-hover:text-gold transition-colors leading-snug mb-1">
+          {{ article.title }}
+        </h2>
+      </a>
+
+      <!-- Meta row -->
+      <div class="flex flex-wrap items-center gap-2 mb-2 text-xs text-stone-400">
+        {% if source %}
+        <span class="font-medium text-stone-600">{{ source.name }}</span>
+        <span>·</span>
+        {% endif %}
+        {% if article.published_at %}
+        <time datetime="{{ article.published_at.isoformat() }}">
+          {{ article.published_at.strftime('%b %d, %Y') }}
+        </time>
+        {% endif %}
+        <!-- Bias pill -->
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-xs font-semibold {{ pill_class }}">
+          {% if analysis %}
+            {{ label }}
+            <span class="ml-1 opacity-60">({{ "%.2f"|format(analysis.bias_score) }})</span>
+          {% else %}
+            Not analyzed
+          {% endif %}
+        </span>
+      </div>
+
+      <!-- Summary / excerpt teaser -->
+      <p class="text-sm text-stone-600 leading-relaxed line-clamp-2">
+        {% if analysis and analysis.neutral_summary %}
+          {{ analysis.neutral_summary }}
+        {% elif article.excerpt %}
+          {{ article.excerpt[:240] }}{% if article.excerpt|length > 240 %}…{% endif %}
+        {% else %}
+          <span class="italic text-stone-400">No excerpt available.</span>
+        {% endif %}
+      </p>
+
+      <!-- Read more -->
+      <a href="/article/{{ article.id }}"
+         class="inline-block mt-2 text-xs font-medium text-gold hover:underline">
+        Read full analysis →
+      </a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="flex flex-col items-center justify-center py-20 text-center">
+  <svg class="w-12 h-12 text-stone-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v10a2 2 0 01-2 2z"/>
+  </svg>
+  <h3 class="font-serif text-lg font-bold text-stone-400 mb-1">No articles found</h3>
+  <p class="text-sm text-stone-400">
+    {% if q is defined and q %}
+      Try a different search term or clear the filter.
+    {% else %}
+      Run <code class="bg-stone-100 px-1 rounded">python -m app.cli ingest</code> to fetch news.
+    {% endif %}
+  </p>
+</div>
+{% endif %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}About — Prophet News Lite{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <h1 class="font-serif text-3xl font-bold text-ink mb-2">About Prophet News Lite</h1>
+  <p class="text-stone-500 text-sm mb-8 italic">Transparent, algorithmic, open-source news bias detection.</p>
+
+  <!-- Methodology -->
+  <section class="bg-white rounded-xl border border-stone-200 shadow-sm p-7 mb-6 space-y-4">
+    <h2 class="font-serif text-xl font-bold text-ink">Methodology</h2>
+
+    <div class="space-y-3 text-sm text-stone-600 leading-relaxed">
+      <p>
+        Prophet News Lite uses a <strong>heuristic lexicon-based approach</strong> to estimate the political bias of news articles.
+        No large language models are required for the default configuration — everything runs locally and offline.
+      </p>
+
+      <h3 class="font-semibold text-ink mt-4">Bias Score</h3>
+      <p>
+        Two curated lexicons — <strong>LEFT_TERMS</strong> and <strong>RIGHT_TERMS</strong> (~40 terms each) — are
+        matched against the article title and excerpt. The raw bias score is computed as:
+      </p>
+      <div class="bg-stone-50 rounded-lg p-3 font-mono text-xs text-stone-700 border border-stone-100">
+        score = (right_count − left_count) / max(1, right_count + left_count)
+      </div>
+      <p>
+        The score is clamped to <strong>[−1, +1]</strong>, where −1 indicates far-left language and +1 indicates far-right language.
+        Scores near 0 indicate neutral or mixed language.
+      </p>
+
+      <h3 class="font-semibold text-ink mt-4">Confidence</h3>
+      <p>
+        Confidence reflects the strength of the bias signal, not the certainty of the political alignment.
+        It is computed as <code class="bg-stone-100 px-1 rounded text-xs">min(95, 40 + 10 × matched_terms)</code>.
+        Low confidence means few lexicon terms were found.
+      </p>
+
+      <h3 class="font-semibold text-ink mt-4">Neutral Summary</h3>
+      <p>
+        The neutral summary uses <strong>extractive summarisation</strong>: the first 1–2 sentences of the excerpt trimmed to ~90 words.
+        No text is generated or hallucinated.
+      </p>
+
+      <h3 class="font-semibold text-ink mt-4">Left / Right Framing</h3>
+      <p>
+        Perspective paragraphs are <strong>topic-keyed templates</strong> (politics, economy, health, tech, world).
+        They use phrasing like "Supporters may argue…" and "Critics may worry…" to ground the framing in uncertainty.
+        No new factual claims are added beyond the excerpt.
+      </p>
+    </div>
+  </section>
+
+  <!-- Optional Ollama -->
+  <section class="bg-amber-50 rounded-xl border border-amber-100 p-7 mb-6 space-y-3">
+    <h2 class="font-serif text-xl font-bold text-ink">Optional: Ollama LLM Provider</h2>
+    <p class="text-sm text-stone-600 leading-relaxed">
+      For richer, more contextual analysis you can optionally run a local <a href="https://ollama.com" target="_blank" rel="noopener" class="text-gold hover:underline">Ollama</a> server
+      (e.g. <code class="bg-stone-100 px-1 rounded text-xs">llama3</code>). Set <code class="bg-stone-100 px-1 rounded text-xs">AI_PROVIDER=ollama</code> in your <code class="bg-stone-100 px-1 rounded text-xs">.env</code>.
+      If Ollama is unreachable, the app automatically falls back to the heuristic analyzer.
+    </p>
+    <p class="text-xs text-stone-400 italic">No paid APIs. No OpenAI. No Anthropic. Everything runs locally.</p>
+  </section>
+
+  <!-- Disclaimers -->
+  <section class="bg-stone-50 rounded-xl border border-stone-200 p-7 space-y-3">
+    <h2 class="font-serif text-xl font-bold text-ink">Disclaimers</h2>
+    <ul class="text-sm text-stone-600 leading-relaxed space-y-2 list-disc list-inside">
+      <li>Bias scores are algorithmic estimates and <strong>not editorial judgements</strong>.</li>
+      <li>The lexicons reflect common partisan vocabulary patterns and may misclassify articles.</li>
+      <li>Perspective paragraphs are templates — they do not represent the actual position of any news outlet.</li>
+      <li>Prophet News Lite does not endorse any political position.</li>
+      <li>Always read the <strong>original source article</strong> for full context.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

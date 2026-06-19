@@ -1,0 +1,62 @@
+[
+  {
+    "name": "BBC News",
+    "url": "http://feeds.bbci.co.uk/news/rss.xml",
+    "homepage": "https://www.bbc.com/news",
+    "category": "general"
+  },
+  {
+    "name": "Reuters",
+    "url": "https://feeds.reuters.com/reuters/topNews",
+    "homepage": "https://www.reuters.com",
+    "category": "general"
+  },
+  {
+    "name": "NPR News",
+    "url": "https://feeds.npr.org/1001/rss.xml",
+    "homepage": "https://www.npr.org",
+    "category": "general"
+  },
+  {
+    "name": "The Guardian - World",
+    "url": "https://www.theguardian.com/world/rss",
+    "homepage": "https://www.theguardian.com",
+    "category": "general"
+  },
+  {
+    "name": "Fox News",
+    "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+    "homepage": "https://www.foxnews.com",
+    "category": "general"
+  },
+  {
+    "name": "AP News",
+    "url": "https://rsshub.app/apnews/topics/apf-topnews",
+    "homepage": "https://apnews.com",
+    "category": "general"
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "homepage": "https://www.aljazeera.com",
+    "category": "world"
+  },
+  {
+    "name": "The Hill",
+    "url": "https://thehill.com/rss/syndicator/19110",
+    "homepage": "https://thehill.com",
+    "category": "politics"
+  },
+  {
+    "name": "Politico",
+    "url": "https://www.politico.com/rss/politicopicks.xml",
+    "homepage": "https://www.politico.com",
+    "category": "politics"
+  },
+  {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/feed/",
+    "homepage": "https://techcrunch.com",
+    "category": "tech"
+  }
+]

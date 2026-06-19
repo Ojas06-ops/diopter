@@ -1,0 +1,25 @@
+<!-- Search bar partial (can be included standalone if needed) -->
+<form id="search-form-partial"
+      hx-get="/search"
+      hx-target="#article-list"
+      hx-trigger="submit"
+      hx-swap="innerHTML"
+      class="flex gap-2">
+  <div class="relative flex-1">
+    <input type="search"
+           name="q"
+           placeholder="Search headlines…"
+           class="w-full pl-9 pr-3 py-2 text-sm border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold"
+           hx-get="/search"
+           hx-trigger="keyup changed delay:400ms"
+           hx-target="#article-list"
+           hx-swap="innerHTML" />
+    <svg class="absolute left-2.5 top-2.5 w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+    </svg>
+  </div>
+  <button type="submit"
+          class="px-3 py-2 text-sm font-medium bg-ink text-white rounded-lg hover:bg-ink/80 transition-colors">
+    Search
+  </button>
+</form>
